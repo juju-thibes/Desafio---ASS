@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Truco Paulista — Protótipo visual</title>
+<style>
+:root{--ink:#182538;--muted:#63748a;--bg:#f3f6fa;--card:#fff;--line:#dce4ed;--green:#087b59;--green2:#0aa477;--pale:#e8f7f1;--gold:#f5c65d;--red:#c84455;--navy:#14243a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,Segoe UI,sans-serif}
+button{font:inherit;cursor:pointer;border:0}button:disabled{opacity:.42;cursor:not-allowed}
+header{background:#fff;border-bottom:1px solid var(--line);padding:13px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.3px}.brand-icon{width:38px;height:38px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:22px}.brand span span{color:var(--green)}
+.header-right{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px}.tag{padding:7px 11px;border-radius:20px;background:#edf3f8}
+main{max-width:1180px;margin:0 auto;padding:25px 18px 45px}
+.page-title{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.eyebrow{font-size:11px;font-weight:800;color:var(--green);letter-spacing:1.5px;text-transform:uppercase}.page-title h1{font-size:30px;margin:3px 0;letter-spacing:-.8px}.page-title p{margin:0;color:var(--muted)}
+.scorebar{display:flex;gap:9px}.score{background:#fff;border:1px solid var(--line);border-radius:13px;padding:8px 15px;min-width:110px}.score small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;font-weight:800;letter-spacing:.7px}.score b{font-size:24px}.score.ours b{color:var(--green)}.score.theirs b{color:var(--red)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start}
+.game-card,.side-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 20px #233b5510}
+.game-head{padding:13px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}.game-head strong{font-size:13px}.game-head span{font-size:11px;color:var(--muted)}
+.table{margin:15px;border-radius:17px;background:radial-gradient(ellipse at center,#148c68,#08664b 75%);min-height:485px;position:relative;border:7px solid #79573e;box-shadow:inset 0 0 0 2px #c9a16e;overflow:hidden;color:#fff}
+.table:before{content:"";position:absolute;inset:20px;border:1px solid #ffffff4a;border-radius:48%;pointer-events:none}
+.seat{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;background:#063e30e8;border:1px solid #ffffff50;border-radius:13px;padding:8px 11px;min-width:135px}
+.seat.top{top:13px;left:50%;transform:translateX(-50%)}.seat.left{left:12px;top:48%;transform:translateY(-50%)}.seat.right{right:12px;top:48%;transform:translateY(-50%)}.seat.bottom{bottom:12px;left:50%;transform:translateX(-50%);background:#064b38}
+.avatar{width:33px;height:33px;flex:none;border-radius:10px;background:#ffffff25;display:grid;place-items:center;font-weight:900}.seat b{display:block;font-size:12px}.seat small{display:block;font-size:10px;color:#d1eee4}.seat.active{outline:3px solid var(--gold);box-shadow:0 0 0 5px #f5c65d30}.seat.active:after{content:"SUA VEZ";position:absolute;top:-10px;right:-7px;background:var(--gold);color:#3d2b06;font-size:8px;font-weight:900;padding:3px 6px;border-radius:8px}
+.center{position:absolute;z-index:1;left:50%;top:49%;transform:translate(-50%,-50%);width:min(450px,75%);text-align:center}.round-label{display:inline-block;background:#064b38;border:1px solid #ffffff50;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800}
+.trick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px auto;width:min(360px,100%)}.slot{min-height:94px;border:1px dashed #ffffff90;border-radius:10px;background:#ffffff10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;color:#e1f6ee}.slot-card{height:65px;width:46px;border-radius:7px;background:#fff;color:#182538;box-shadow:0 4px 8px #003c2d70;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:16px}.slot-card.red{color:#c84455}.slot-card span{font-size:19px}.slot.empty{opacity:.8}
+.vira-line{display:flex;justify-content:center;align-items:center;gap:9px;font-size:11px;background:#064b38d9;border:1px solid #ffffff3b;border-radius:11px;padding:7px 11px;width:max-content;margin:0 auto}.vira{width:35px;height:48px;background:#fff;color:#182538;border-radius:6px;display:grid;place-items:center;font-weight:900;font-size:12px}.vira.red{color:#c84455}.vira span{font-size:18px}
+.message{min-height:32px;margin:9px auto 0;max-width:420px;font-size:12px;color:#e9fff5}
+.hand-section{padding:0 17px 17px}.hand-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}.hand-top b{font-size:13px}.hand-top span{font-size:11px;color:var(--muted)}.cards{display:flex;gap:12px;justify-content:center;min-height:126px}
+.playing-card{width:82px;height:116px;border:1px solid #d5dce5;border-radius:10px;background:linear-gradient(145deg,#fff,#f2f5f9);color:#1b2b40;box-shadow:0 5px 12px #1a304018;position:relative;text-align:left;padding:9px;transition:.15s}.playing-card.red{color:#c84455}.playing-card strong{font-size:23px}.playing-card .suit{display:block;font-size:23px}.playing-card .corner{position:absolute;right:9px;bottom:7px;transform:rotate(180deg);font-size:20px}.playing-card.selected{outline:3px solid var(--gold);transform:translateY(-8px)}.playing-card:hover:not(:disabled){transform:translateY(-5px)}
+.instructions{background:#edf5f2;border:1px solid #d5e9e1;color:#426052;border-radius:10px;padding:9px 12px;font-size:11px;margin-top:9px}
+.side{display:flex;flex-direction:column;gap:13px}.side-card{padding:15px}.side-card h2{font-size:14px;margin:0 0 11px}.step{display:flex;gap:9px;align-items:center;margin:8px 0;font-size:11px;color:var(--muted)}.num{width:23px;height:23px;border-radius:8px;background:var(--pale);color:var(--green);font-weight:900;display:grid;place-items:center;flex:none}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{border-radius:10px;padding:10px 11px;font-size:12px;font-weight:800}.primary{background:var(--green);color:#fff}.gold{background:#fff5d9;color:#75540a;border:1px solid #f0d88e}.secondary{background:#edf2f7;color:#263950;border:1px solid #dbe4ee}.danger{background:#fff0f1;color:#b72f43;border:1px solid #f3cbd0}.btn:hover:not(:disabled){filter:brightness(.97);transform:translateY(-1px)}
+.value-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #edf0f4;font-size:11px;color:var(--muted)}.value-row:last-child{border:0}.value-row b{color:var(--ink)}
+.log{max-height:150px;overflow:auto}.log-item{font-size:11px;color:var(--muted);padding:7px 0;border-bottom:1px solid #edf0f4}.log-item b{color:var(--ink)}
+.rules{font-size:11px;color:var(--muted);line-height:1.7}.rules b{color:var(--ink)}
+.modal-bg{display:none;position:fixed;inset:0;background:#0a1627aa;z-index:10;align-items:center;justify-content:center;padding:16px}.modal-bg.show{display:flex}.modal{background:#fff;border-radius:18px;padding:22px;max-width:430px;width:100%;box-shadow:0 20px 70px #0004}.modal h2{margin:0 0 7px;font-size:21px}.modal p{color:var(--muted);font-size:13px}.modal-actions{display:flex;gap:8px;flex-wrap:wrap}.modal-actions button{flex:1}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#14243a;color:#fff;border-radius:10px;padding:10px 15px;font-size:12px;transition:.2s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+/* Tema escuro */
+body.dark{--ink:#e8eef7;--muted:#a7b4c7;--bg:#101722;--card:#1b2635;--line:#344255;--pale:#263c3b}
+body.dark header,body.dark .score,body.dark .game-card,body.dark .side-card{background:#1b2635;color:var(--ink);border-color:var(--line)}
+body.dark .tag,body.dark .secondary{background:#2a384b;color:#e5edf8;border-color:#40516a}
+body.dark .instructions{background:#20352f;border-color:#31564a;color:#c3dfd2}
+body.dark .value-row{border-color:#344255}body.dark .value-row b,body.dark .log-item b,body.dark .rules b{color:#edf3fb}
+body.dark .log-item{border-color:#344255;color:#a7b4c7}
+body.dark .modal{background:#1b2635;color:#e8eef7}body.dark .modal p{color:#a7b4c7}
+body.dark .playing-card{background:linear-gradient(145deg,#f7f8fb,#dce3ed);color:#172437}
+.trash-toast{background:#4a2430;border:1px solid #a94e60}
+
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side-card:last-child{grid-column:1/-1}}
+@media(max-width:570px){header{padding:10px 14px}.header-right .tag{display:none}main{padding:18px 10px}.page-title{display:block}.page-title h1{font-size:25px}.scorebar{margin-top:12px}.score{min-width:0;flex:1;padding:7px 10px}.score b{font-size:20px}.table{margin:9px;min-height:465px;border-width:5px}.seat{min-width:0;padding:6px 7px;gap:5px}.seat b{font-size:10px}.seat small{font-size:9px}.avatar{width:27px;height:27px}.seat.left{left:4px}.seat.right{right:4px}.center{width:78%;top:48%}.trick-grid{gap:4px}.slot{min-height:77px;font-size:8px}.slot-card{width:39px;height:56px}.hand-section{padding:0 8px 12px}.playing-card{width:72px;height:105px}.cards{gap:8px}.side{display:flex}.game-head{padding:11px}.instructions{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="brand-icon">♠</div><div>TRUCO<span> PAULISTA</span></div></div><div class="header-right"><span class="tag">DEMO · 1 JOGADOR + 3 BOTS</span><button class="btn secondary" id="themeBtn" aria-label="Alternar modo escuro">☾ Modo escuro</button><button class="btn secondary" id="rulesBtn">Ver regras</button></div></header>
+<main>
+ <div class="page-title"><div><div class="eyebrow">Partida em andamento</div><h1>Mesa de jogo</h1><p>Você e sua parceira Carla contra Bruno e Diego.</p></div><div class="scorebar"><div class="score ours"><small>Sua dupla</small><b id="score0">0</b></div><div class="score theirs"><small>Adversários</small><b id="score1">0</b></div><div class="score"><small>Valor da mão</small><b id="value">1</b></div></div></div>
+ <div class="layout">
+  <section class="game-card">
+   <div class="game-head"><strong>♣ Mesa — acompanhe as jogadas</strong><span id="handLabel">Mão 1 · Vaza 1 de 3</span></div>
+   <div class="table">
+    <div class="seat top" id="seat1"><div class="avatar">C</div><div><b>Carla</b><small>Sua parceira · sua dupla</small></div></div>
+    <div class="seat left" id="seat2"><div class="avatar">B</div><div><b>Bruno</b><small>Adversário</small></div></div>
+    <div class="seat right" id="seat3"><div class="avatar">D</div><div><b>Diego</b><small>Adversário</small></div></div>
+    <div class="seat bottom" id="seat0"><div class="avatar">EU</div><div><b>Você</b><small>Sua dupla</small></div></div>
+    <div class="center"><div class="round-label" id="turnLabel">SUA VEZ — escolha uma carta</div><div class="trick-grid" id="trickGrid"></div><div class="vira-line">VIRA <div class="vira" id="vira">—</div><b id="manilha">Manilha: —</b></div><div class="message" id="message">Selecione uma carta na sua mão e clique em “Jogar carta”.</div></div>
+   </div>
+   <div class="hand-section"><div class="hand-top"><b>Suas cartas</b><span>Toque em uma carta para selecioná-la</span></div><div class="cards" id="cards"></div><div class="instructions">Como jogar: <b>1.</b> Selecione uma carta. <b>2.</b> Clique em “Jogar carta”. O sistema avança a vez dos bots automaticamente.</div></div>
+  </section>
+  <aside class="side">
+   <div class="side-card"><h2>O que você pode fazer?</h2><div class="step"><span class="num">1</span>Escolher uma carta da sua mão</div><div class="step"><span class="num">2</span>Jogar na sua vez</div><div class="step"><span class="num">3</span>Pedir truco quando quiser aumentar a aposta</div><div class="actions"><button class="btn primary" id="playBtn">Jogar carta</button><button class="btn gold" id="trucoBtn">Pedir truco</button><button class="btn secondary" id="newBtn">Nova partida</button><button class="btn danger" id="leaveBtn">Sair da mesa</button></div></div>
+   <div class="side-card"><h2>Resumo da mão</h2><div class="value-row"><span>Rodada atual</span><b id="trickValue">1ª vaza</b></div><div class="value-row"><span>Valor em disputa</span><b id="betValue">1 ponto</b></div><div class="value-row"><span>Cartas na sua mão</span><b id="cardsLeft">3</b></div><div class="value-row"><span>Objetivo</span><b>12 pontos</b></div></div>
+   <div class="side-card"><h2>Últimos acontecimentos</h2><div class="log" id="log"><div class="log-item">A partida começou. Boa sorte!</div></div></div>
+   <div class="side-card"><h2>Regras rápidas</h2><div class="rules"><b>Baralho:</b> 40 cartas (sem 8, 9, 10 e curingas).<br><b>Força:</b> 3, 2, A, K, J, Q, 7, 6, 5, 4.<br><b>Manilhas:</b> carta seguinte à vira. Naipes: ♣ paus, ♥ copas, ♠ espadas, ♦ ouros.<br><b>Apostas:</b> 1, 3, 6, 9 ou 12 pontos.</div></div>
+  </aside>
+ </div>
+</main>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div><div class="toast" id="toast"></div>
+<script>
+const suits=[{s:'♣',name:'paus',p:4,red:false},{s:'♥',name:'copas',p:3,red:true},{s:'♠',name:'espadas',p:2,red:false},{s:'♦',name:'ouros',p:1,red:true}],cycle=['4','5','6','7','Q','J','K','A','2','3'],power={'4':1,'5':2,'6':3,'7':4,'Q':5,'J':6,'K':7,'A':8,'2':9,'3':10},names=['Você','Carla','Bruno','Diego'],team=[0,0,1,1];
+let g={};let trashTimer=null;
+const trashLines={Bruno:['Essa mão já tem dono… e não é vocês!','Pode jogar, estou só esperando vocês errarem.','Ih, essa carta veio com manual?','A dupla de vocês está precisando de sorte!'],Diego:['Boa tentativa… quase me assustou!','Com essa jogada, ficou fácil pra gente.','Já vi blefe melhor no recreio.','Calma, ainda dá tempo de melhorar esse jogo!']};
+const el=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function rank(c){return c.rank===g.manilha?100+suits[c.suit].p:power[c.rank]}
+function label(c){return c.rank+suits[c.suit].s}
+function log(t){let d=document.createElement('div');d.className='log-item';d.innerHTML=t;el('log').prepend(d)}
+function say(t){el('toast').textContent=t;el('toast').classList.add('show');setTimeout(()=>el('toast').classList.remove('show'),1800)}
+function fresh(){
+g={score:[0,0],handNo:1,bet:1,accepted:1,hands:[[],[],[],[]],tricks:[[],[],[]],wins:[],trick:0,turn:0,selected:null,plays:0,pending:null,over:false,handOver:false};
+el('log').innerHTML='';log('<b>Partida iniciada.</b> Você e Carla contra Bruno e Diego.');deal();render();scheduleTrashTalk();
+}
+function scheduleTrashTalk(){
+ if(trashTimer)clearTimeout(trashTimer);
+ const delay=14000+Math.random()*12000;
+ trashTimer=setTimeout(()=>{
+  if(!g.over){const who=Math.random()<.5?'Bruno':'Diego';const lines=trashLines[who];const line=lines[Math.floor(Math.random()*lines.length)];
+   el('toast').textContent='🗯️ '+who+': “'+line+'”';el('toast').classList.add('show');el('toast').classList.add('trash-toast');
+   log('<b>'+who+' provocou:</b> “'+line+'”');setTimeout(()=>{el('toast').classList.remove('show','trash-toast')},3500);
+  }
+  scheduleTrashTalk();
+ },delay);
+}
+function deal(){
+let deck=shuffle(cycle.flatMap(r=>suits.map((s,i)=>({rank:r,suit:i}))));g.hands=[[],[],[],[]];for(let i=0;i<3;i++)for(let p=0;p<4;p++)g.hands[p].push(deck.pop());
+g.vira=deck.pop();g.manilha=cycle[(cycle.indexOf(g.vira.rank)+1)%10];g.tricks=[[],[],[]];g.wins=[];g.trick=0;g.turn=0;g.bet=1;g.accepted=1;g.selected=null;g.plays=0;g.pending=null;g.handOver=false;g.status='Sua vez: escolha uma carta.';
+}
+function render(){
+el('score0').textContent=g.score[0];el('score1').textContent=g.score[1];el('value').textContent=g.bet;el('handLabel').textContent=`Mão ${g.handNo} · Vaza ${g.trick+1} de 3`;
+el('trickValue').textContent=['1ª','2ª','3ª'][g.trick]+' vaza';el('betValue').textContent=g.bet+' ponto(s)';el('cardsLeft').textContent=g.hands[0].length;
+el('vira').innerHTML=g.vira.rank+'<span>'+suits[g.vira.suit].s+'</span>';el('vira').className='vira '+(suits[g.vira.suit].red?'red':'');el('manilha').textContent='Manilha: '+g.manilha+'s';
+for(let p=0;p<4;p++)el('seat'+p).classList.toggle('active',g.turn===p&&!g.over&&!g.handOver&&g.pending===null);
+el('turnLabel').textContent=g.over?'PARTIDA ENCERRADA':g.pending?'PEDIDO DE TRUCO':g.handOver?'MÃO ENCERRADA':g.turn===0?'SUA VEZ — escolha uma carta':`VEZ DE ${names[g.turn].toUpperCase()}`;
+el('message').textContent=g.status||'Acompanhe as cartas jogadas no centro da mesa.';
+let played=g.tricks[g.trick]||[],grid=el('trickGrid');grid.innerHTML='';
+[1,2,3,0].forEach(p=>{let item=played.find(x=>x.p===p),slot=document.createElement('div');slot.className='slot'+(item?'':' empty');slot.innerHTML=item?`<div class="slot-card ${suits[item.c.suit].red?'red':''}">${item.c.rank}<span>${suits[item.c.suit].s}</span></div><b>${names[p]}</b>`:`<span>aguardando</span><b>${names[p]}</b>`;grid.append(slot)});
+let hand=el('cards');hand.innerHTML='';g.hands[0].forEach((c,i)=>{let b=document.createElement('button');b.className='playing-card '+(suits[c.suit].red?'red ':'')+(g.selected===i?'selected':'');b.innerHTML=`<strong>${c.rank}</strong><span class="suit">${suits[c.suit].s}</span><span class="corner">${suits[c.suit].s}</span>`;b.disabled=g.turn!==0||g.pending||g.handOver||g.over;b.onclick=()=>{g.selected=i;render()};hand.append(b)});
+el('playBtn').disabled=g.turn!==0||g.selected===null||g.pending||g.handOver||g.over;el('trucoBtn').disabled=g.turn!==0||g.pending||g.handOver||g.over||g.bet>=12;
+}
+function play(p,i){if(g.over||g.handOver||g.pending)return;let c=g.hands[p].splice(i,1)[0];g.tricks[g.trick].push({p,c});g.plays++;log(`<b>${names[p]}</b> jogou ${label(c)}.`);g.selected=null;
+if(g.tricks[g.trick].length===4){resolve();return}g.turn=(p+1)%4;render();bots();}
+function resolve(){
+let plays=g.tricks[g.trick],hi=Math.max(...plays.map(x=>rank(x.c))),top=plays.filter(x=>rank(x.c)===hi),winner=top.length===1?team[top[0].p]:(g.wins.find(x=>x!==null)??null);g.wins.push(winner);
+log(winner===null?'<b>Vaza empatada.</b>':`<b>${winner===0?'Sua dupla':'Adversários'}</b> ganharam a vaza.`);
+let a=g.wins.filter(x=>x===0).length,b=g.wins.filter(x=>x===1).length,won=a>=2?0:b>=2?1:g.trick===2?(a>b?0:b>a?1:(g.wins.find(x=>x!==null)??0)):null;
+if(won!==null){finish(won);return}
+g.trick++;g.turn=0;g.status='Vaza concluída. Uma nova vaza vai começar.';render();setTimeout(()=>{if(!g.over&&!g.handOver){g.status='Sua vez: escolha uma carta.';render()}},700);
+}
+function finish(t){g.handOver=true;g.score[t]+=g.bet;g.status=(t===0?'Sua dupla venceu':'Os adversários venceram')+' esta mão!';log(`<b>${t===0?'Sua dupla':'Adversários'} marcaram ${g.bet} ponto(s).</b>`);render();if(g.score[t]>=12){g.over=true;setTimeout(()=>end(t),600)}else setTimeout(()=>{g.handNo++;deal();render();log('<b>Nova mão:</b> cartas distribuídas.')},1700)}
+function end(t){modal('Partida encerrada',t===0?'Parabéns! Você e Carla venceram!':'Os bots venceram esta partida.','<button class="btn primary" id="again">Jogar novamente</button>');el('again').onclick=()=>{close();fresh()}}
+function modal(title,desc,buttons){el('modal').innerHTML=`<h2>${title}</h2><p>${desc}</p><div class="modal-actions">${buttons}</div>`;el('modalBg').classList.add('show')}
+function close(){el('modalBg').classList.remove('show')}
+function askTruco(by){if(g.pending||g.bet>=12||g.handOver||g.over)return;let v=g.bet===1?3:g.bet+3;g.pending={by,team:team[by],value:Math.min(12,v),from:g.bet};log(`<b>${names[by]} pediu truco!</b>`);render();if(by===0||team[by]===0)setTimeout(answerBots,650);else setTimeout(showTruco,500)}
+function answerBots(){if(!g.pending)return;let accept=Math.random()<.7;if(accept){g.bet=g.pending.value;g.accepted=g.bet;g.pending=null;g.status='Os adversários aceitaram. A mão vale '+g.bet+' pontos.';log('<b>Truco aceito pelos adversários.</b>');render()}else{let p=g.pending;g.pending=null;g.score[p.team]+=p.from;g.handOver=true;g.status='Os adversários correram.';log('<b>Adversários correram.</b>');render();nextAfterFold(p.team)}}
+function respondBotToHuman(){if(!g.pending)return;let p=g.pending;if(Math.random()<.65){g.bet=p.value;g.pending=null;g.status='Os bots aceitaram o truco.';log('<b>Truco aceito!</b>');render()}else{g.pending=null;g.score[p.team]+=p.from;g.handOver=true;log('<b>Você correu.</b>');render();nextAfterFold(p.team)}}
+function showTruco(){let p=g.pending;if(!p)return;modal('Pedem truco!','A mão pode valer '+p.value+' pontos. Escolha uma resposta.','<button class="btn primary" id="accept">Aceitar</button><button class="btn danger" id="fold">Correr</button><button class="btn gold" id="raise">Aumentar</button>');el('accept').onclick=()=>{g.bet=p.value;g.pending=null;g.status='Você aceitou! A mão vale '+g.bet+' pontos.';close();log('<b>Você aceitou o truco.</b>');render();bots()};el('fold').onclick=()=>{g.pending=null;g.score[p.team]+=p.from;g.handOver=true;close();log('<b>Você correu.</b>');render();nextAfterFold(p.team)};el('raise').onclick=()=>{let next=p.value===3?6:p.value===6?9:12;g.pending={by:0,team:0,value:next,from:p.from};close();log('<b>Você aumentou para '+next+' pontos!</b>');render();setTimeout(answerBots,650)}}
+function nextAfterFold(t){if(g.score[t]>=12){g.over=true;end(t)}else setTimeout(()=>{g.handNo++;deal();render()},1400)}
+function botCard(p){let h=g.hands[p],prev=g.tricks[g.trick];if(!prev.length)return Math.floor(Math.random()*h.length);let high=Math.max(...prev.map(x=>rank(x.c)));let sorted=h.map((c,i)=>({i,v:rank(c)})).sort((a,b)=>a.v-b.v);let partnerWinning=prev.some(x=>team[x.p]===team[p]&&rank(x.c)===high);if(!partnerWinning){let win=sorted.find(x=>x.v>high);if(win)return win.i}return sorted[0].i}
+function bots(){if(g.over||g.handOver||g.pending||g.turn===0)return;let p=g.turn;setTimeout(()=>{if(g.over||g.handOver||g.pending||g.turn!==p)return;if(g.bet<12&&g.plays<8&&Math.random()<.035){askTruco(p);return}play(p,botCard(p))},650)}
+el('playBtn').onclick=()=>{if(g.selected!==null)play(0,g.selected);else say('Primeiro selecione uma carta.')};
+el('trucoBtn').onclick=()=>askTruco(0);
+el('newBtn').onclick=()=>modal('Começar nova partida?','A pontuação atual será zerada.','<button class="btn primary" id="yes">Começar</button><button class="btn secondary" id="no">Cancelar</button>')||(el('yes').onclick=()=>{close();fresh()},el('no').onclick=close);
+el('leaveBtn').onclick=()=>modal('Sair da mesa?','A partida atual será encerrada e uma nova mesa será aberta.','<button class="btn danger" id="leaveYes">Sair</button><button class="btn secondary" id="leaveNo">Voltar</button>')||(el('leaveYes').onclick=()=>{close();fresh()},el('leaveNo').onclick=close);
+el('rulesBtn').onclick=()=>modal('Regras do Truco Paulista','Cada jogador recebe três cartas. A dupla precisa vencer duas das três vazas para ganhar a mão. A partida termina em 12 pontos.','<div class="rules"><b>Baralho:</b> 40 cartas, sem 8, 9, 10 e curingas.<br><b>Ordem:</b> 3, 2, Ás, Rei, Valete, Dama, 7, 6, 5, 4.<br><b>Manilhas:</b> carta seguinte à vira; naipes em ordem ♣ paus, ♥ copas, ♠ espadas, ♦ ouros.<br><b>Truco:</b> 1 → 3 → 6 → 9 → 12 pontos. Quem corre concede os pontos da aposta anterior aceita.</div><button class="btn primary" id="ok" style="margin-top:14px;width:100%">Entendi</button>');el('ok').onclick=close;
+el('modalBg').onclick=e=>{if(e.target===el('modalBg'))close()};
+// O tema escolhido permanece durante a navegação nesta sessão.
+const themeBtn=el('themeBtn');
+function updateThemeButton(){themeBtn.textContent=document.body.classList.contains('dark')?'☀ Modo claro':'☾ Modo escuro'}
+themeBtn.onclick=()=>{document.body.classList.toggle('dark');updateThemeButton()};
+updateThemeButton();
+fresh();
+</script>
+</body></html>
