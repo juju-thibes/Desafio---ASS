@@ -1,6 +1,6 @@
-Desafio - Truco Paulista
+Desafio - Truco Paulista,
 Alunos:
-Ana Julia Thibes dos Santos - RA145108
+Ana Julia Thibes dos Santos - RA145108,
 Munir Berg Shehadeh - RA145103
 
 
