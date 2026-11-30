@@ -216,7 +216,7 @@ RN15
 As cartas dos adversários devem permanecer ocultas até serem reveladas durante as jogadas.
 
 
-4. Requisitos funcionais (RF)
+3. Requisitos funcionais (RF)
 Os requisitos funcionais descrevem o que o sistema deve fazer, ou seja, as funcionalidades que deverão estar disponíveis para o usuário.
 ID
 Requisito funcional
@@ -305,7 +305,7 @@ RF28
 O sistema deve informar quando uma mão ou partida for encerrada.
 
 
-6. Requisitos não funcionais (RNF)
+4. Requisitos não funcionais (RNF)
 Os requisitos não funcionais descrevem como o sistema deve funcionar, estabelecendo critérios de qualidade, desempenho, segurança e usabilidade.
 ID
 Categoria
